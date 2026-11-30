@@ -1,6 +1,7 @@
 import { Canal, canalNavigateur, ErreurPegase, Pont } from './pont.js';
 import type {
-  Acces, AdresseFichier, Contexte, Document, Evenement, Fichier, PageDocuments, Profil, Projet, Publication, Quota, Resultat, ValeurParametre,
+  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, Evenement, Fichier, PageDocuments, Profil, Projet, Publication, Quota,
+  Resultat, ValeurParametre,
 } from './types.js';
 
 export * from './types.js';
@@ -196,6 +197,29 @@ export class Pegase {
      * JSON ou un son (contenu décompressé)
      */
     lire: (url: string): Promise<Blob> => this.pont.appeler('ressources.lire', { url }),
+  };
+
+  readonly ia = {
+    /**
+     * IA réglée et activée par la personne connectée dans Mon compte, et libellé de son fournisseur (permission
+     * ia:completer, Pégase 1.48.0) : à montrer avec la mention « votre texte est envoyé à … »
+     */
+    disponible: (): Promise<DisponibiliteIA> => this.pont.appeler('ia.disponible'),
+    /**
+     * Réponse JSON de l'IA de la personne connectée (permission ia:completer, Pégase 1.48.0). La clé reste sur le
+     * serveur ; la consigne est précédée de celle du Core ; 30 demandes par heure et par compte. Erreurs :
+     * ia_indisponible (aucune IA réglée), ia_echec (fournisseur, message à montrer), debit_depasse. La réponse peut ne
+     * pas suivre le schéma : à vérifier comme une saisie. Délai : 5 minutes.
+     */
+    completer: async <T = Record<string, unknown>>(demande: DemandeIA): Promise<T> =>
+      (
+        await this.pont.appeler<{ resultat: T }>(
+          'ia.completer',
+          { consigne: demande.consigne, texte: demande.texte, schema: demande.schema },
+          undefined,
+          { delai: 300_000 },
+        )
+      ).resultat,
   };
 
   /** Redirige la page vers la connexion de Pégase, puis revient à cette page */

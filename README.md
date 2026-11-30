@@ -18,7 +18,7 @@ Chaque version est publiée comme archive npm attachée à sa release GitHub (em
 `package-lock.json` du projet qui l'installe) :
 
 ```sh
-npm install --save-dev https://github.com/PoongalOO/pegaselab-extension-sdk/releases/download/v0.8.0/pegase-extension-sdk-0.8.0.tgz
+npm install --save-dev https://github.com/PoongalOO/pegaselab-extension-sdk/releases/download/v0.9.0/pegase-extension-sdk-0.9.0.tgz
 ```
 
 L'interface d'une extension doit être livrée en fichiers statiques sans dépendance externe : regroupez votre code et
@@ -53,7 +53,8 @@ p.ajusterHauteur();                           // hauteur de l'iframe suivie auto
 
 Autres fonctions : `permissions.possede()`, `fichiers.deposer(blob)`, `fichiers.lire(id)` et `fichiers.adresse(id)`
 (image prête à afficher), `fichiers.declarerPolice(id, famille)`, `projets.*` (dont `publier`), `parcours.lire()` et `resultats.enregistrer()` (joueur),
-`evenements.lister()` et `evenements.acquitter()`, `ressources.lire(url)`, `naviguer(page, parametre)`,
+`evenements.lister()` et `evenements.acquitter()`, `ressources.lire(url)`, `ia.disponible()` et `ia.completer(demande)`
+(IA réglée dans Mon compte, permission `ia:completer`), `naviguer(page, parametre)`,
 `message(niveau, texte)`, `titre(texte)`, `ouvrirLien(adresse)`, `surDesactivation(rappel)`. Chaque appel est vérifié par le Core : permission
 accordée par un administrateur et droits de l'utilisateur.
 
@@ -87,6 +88,9 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.9.0** (Pégase 1.48.0) : IA de la personne connectée, `ia.disponible()` (réglée dans Mon compte, libellé du
+  fournisseur) et `ia.completer({ consigne, texte, schema })` (réponse JSON, clé jamais transmise, 30 demandes par heure
+  et par compte, délai de 5 minutes) ; permission `ia:completer` ; erreurs `ia_indisponible` et `ia_echec`.
 - **0.8.0** (Pégase 1.33.0) : vignette du parcours publié, `projets.publier(id, { vignette })` (identifiant d'une image
   déposée par l'extension, `null` pour la retirer), montrée sur la carte du parcours dans PégaseLab et gardée hors ligne
   avec lui ; `Publication.vignette`. Avec un Pégase plus ancien, la vignette est ignorée.
