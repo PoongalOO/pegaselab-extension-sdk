@@ -8,7 +8,8 @@ export const PONT = 'pegase-pont/1';
 export type CodeErreur =
   | 'non_connecte' | 'jeton_expire' | 'permission_refusee' | 'droit_utilisateur_refuse' | 'extension_inactive'
   | 'introuvable' | 'conflit' | 'quota_depasse' | 'trop_volumineux' | 'invalide' | 'debit_depasse'
-  | 'annule_par_utilisateur' | 'runtime_indisponible' | 'erreur_interne' | 'erreur_reseau';
+  | 'annule_par_utilisateur' | 'runtime_indisponible' | 'erreur_interne' | 'erreur_reseau'
+  | 'ia_indisponible' | 'ia_echec';
 
 export type Niveau = 'connecte' | 'valide' | 'administration';
 
@@ -144,7 +145,8 @@ export type Methode =
   | 'projets.depublier' | 'projets.desinstaller'
   | 'parcours.lire' | 'resultats.lister' | 'resultats.enregistrer'
   | 'evenements.lister' | 'evenements.acquitter' | 'evenements.publier'
-  | 'ressources.lire';
+  | 'ressources.lire'
+  | 'ia.disponible' | 'ia.completer';
 
 export type NomSignal = 'pret' | 'hauteur' | 'naviguer' | 'connexion' | 'message' | 'titre' | 'lien';
 
@@ -152,4 +154,18 @@ export interface MessagePont {
   pont: typeof PONT;
   type: 'requete' | 'reponse' | 'signal' | 'notification';
   [cle: string]: unknown;
+}
+
+/** IA réglée par la personne connectée dans Mon compte (Pégase 1.48.0) */
+export interface DisponibiliteIA {
+  disponible: boolean;
+  /** libellé du fournisseur (« Mistral AI »…), pour la mention de confidentialité ; null si aucune IA n'est réglée */
+  fournisseur: string | null;
+}
+
+/** Demande à l'IA : consigne (20 000 caractères), texte (120 000) et schéma JSON de la réponse (32 Kio, type « object ») */
+export interface DemandeIA {
+  consigne: string;
+  texte: string;
+  schema: Record<string, unknown> & { type: 'object' };
 }

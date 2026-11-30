@@ -207,3 +207,31 @@ test('police au nom refusé par le navigateur (WebKit : « Baloo 2 ») : déclar
     Object.assign(globalThis, avant);
   }
 });
+
+test('IA : disponibilité, demande transmise telle quelle avec un délai long, résultat déballé, erreurs typées', async () => {
+  const c = canal();
+  const pegase = new Pegase(c);
+  const dispo = pegase.ia.disponible();
+  assert.equal(c.envoyes.at(-1).methode, 'ia.disponible');
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { disponible: true, fournisseur: 'Mistral AI' } });
+  assert.deepEqual(await dispo, { disponible: true, fournisseur: 'Mistral AI' });
+
+  const delai = Pont.DELAI;
+  Pont.DELAI = 20;
+  try {
+    const schema = { type: 'object', properties: { titre: { type: 'string' } } };
+    const reponse = pegase.ia.completer({ consigne: 'Un titre.', texte: 'Une cave.', schema });
+    const requete = c.envoyes.at(-1);
+    assert.deepEqual([requete.methode, requete.parametres], ['ia.completer', { consigne: 'Un titre.', texte: 'Une cave.', schema }]);
+    // le délai par défaut (20 ms ici) ne s'applique pas : l'IA peut répondre en quelques minutes
+    await new Promise((r) => setTimeout(r, 60));
+    c.livrer({ pont: PONT, type: 'reponse', id: requete.id, ok: true, resultat: { resultat: { titre: 'La cave' } } });
+    assert.deepEqual(await reponse, { titre: 'La cave' });
+
+    const refus = pegase.ia.completer({ consigne: 'x', texte: 'y', schema });
+    c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: false, erreur: { code: 'ia_indisponible', message: 'Aucune IA.' } });
+    await assert.rejects(refus, (e) => e instanceof ErreurPegase && e.code === 'ia_indisponible');
+  } finally {
+    Pont.DELAI = delai;
+  }
+});

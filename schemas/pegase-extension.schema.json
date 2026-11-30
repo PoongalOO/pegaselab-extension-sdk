@@ -361,7 +361,8 @@
             "fichiers:deposer", "fichiers:medias",
             "projets:lire", "projets:creer", "projets:modifier", "projets:supprimer",
             "parcours:publier", "resultats:lire",
-            "evenements:publier"
+            "evenements:publier",
+            "ia:completer"
           ]
         },
         { "pattern": "^evenements:[a-z][a-z0-9_]{0,30}(\\.[a-z][a-z0-9_]{0,30}){1,5}$" },

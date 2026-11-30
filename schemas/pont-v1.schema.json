@@ -37,7 +37,8 @@
             "projets.lister", "projets.lire", "projets.creer", "projets.modifier", "projets.supprimer", "projets.publier", "projets.depublier", "projets.desinstaller", "parcours.lire",
             "resultats.lister", "resultats.enregistrer",
             "evenements.lister", "evenements.acquitter", "evenements.publier",
-            "ressources.lire"
+            "ressources.lire",
+            "ia.disponible", "ia.completer"
           ]
         },
         "parametres": { "type": "object" },
@@ -64,7 +65,8 @@
               "enum": [
                 "non_connecte", "jeton_expire", "permission_refusee", "droit_utilisateur_refuse", "extension_inactive",
                 "introuvable", "conflit", "quota_depasse", "trop_volumineux", "invalide",
-                "debit_depasse", "annule_par_utilisateur", "runtime_indisponible", "erreur_interne"
+                "debit_depasse", "annule_par_utilisateur", "runtime_indisponible", "erreur_interne",
+                "ia_indisponible", "ia_echec"
               ]
             },
             "message": { "type": "string", "maxLength": 500 },
