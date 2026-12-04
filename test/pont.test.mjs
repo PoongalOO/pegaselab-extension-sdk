@@ -149,6 +149,24 @@ test('0.5.0 : dépublier, désinstaller des appareils', async () => {
   await assert.rejects(desinstalle, (e) => e.code === 'annule_par_utilisateur');
 });
 
+test('0.10.0 : intégration web du parcours publié, parties lancées depuis d\'autres sites', async () => {
+  const c = canal();
+  const pegase = new Pegase(c);
+  const integre = pegase.projets.integrer('P', true);
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['projets.integrer', { id: 'P', web: true }]);
+  const codes = { spip: '<pegase|code=ext-a2b3c4d5>', wordpress: '[pegase code="ext-a2b3c4d5"]', moodle: '[pegase code=ext-a2b3c4d5]', carte: 'https://pegase.example/carte/ext-a2b3c4d5', iframe: '<iframe></iframe>' };
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { code: 'ext-a2b3c4d5', version: 2, publie: '', integration_web: true, integration: codes } });
+  const publication = await integre;
+  assert.equal(publication.integration_web, true);
+  assert.equal(publication.integration.spip, '<pegase|code=ext-a2b3c4d5>');
+  pegase.projets.integrer('P', false).catch(() => {});
+  assert.deepEqual(c.envoyes.at(-1).parametres, { id: 'P', web: false });
+  const integrations = pegase.projets.integrations('P');
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['projets.integrations', { id: 'P' }]);
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { parties: 3, sites: [{ site: 'ent.example', parties: 3, dernierePartie: '2026-12-04T10:00:00+01:00' }] } });
+  assert.equal((await integrations).parties, 3);
+});
+
 test('0.4.0 : point d\'entrée scanné pendant la partie', () => {
   const c = canal();
   const pegase = new Pegase(c);

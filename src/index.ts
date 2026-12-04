@@ -1,7 +1,7 @@
 import { Canal, canalNavigateur, ErreurPegase, Pont } from './pont.js';
 import type {
-  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, Evenement, Fichier, PageDocuments, Profil, Projet, Publication, Quota,
-  Resultat, ValeurParametre,
+  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, Evenement, Fichier, Integrations, PageDocuments, Profil, Projet, Publication,
+  Quota, Resultat, ValeurParametre,
 } from './types.js';
 
 export * from './types.js';
@@ -163,6 +163,14 @@ export class Pegase {
      * leur prochaine connexion. Le Core demande confirmation ; une nouvelle publication le rétablit, même code
      */
     desinstaller: (id: string): Promise<Publication> => this.pont.appeler('projets.desinstaller', { id }),
+    /**
+     * Intégration web (Pégase 1.55.0) : le parcours publié peut être intégré dans d'autres sites (plugins PégaseLab pour
+     * SPIP, WordPress et Moodle, iframe, oEmbed), ou ne le peut plus. Le Core demande confirmation ; refusée pour un
+     * parcours retiré. La publication rendue porte integration_web et, si elle est choisie, les codes à copier
+     */
+    integrer: (id: string, web: boolean): Promise<Publication> => this.pont.appeler('projets.integrer', { id, web }),
+    /** Parties lancées depuis d'autres sites, et ces sites (Pégase 1.55.0) */
+    integrations: (id: string): Promise<Integrations> => this.pont.appeler('projets.integrations', { id }),
   };
 
   readonly parcours = {

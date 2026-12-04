@@ -18,7 +18,7 @@ Chaque version est publiée comme archive npm attachée à sa release GitHub (em
 `package-lock.json` du projet qui l'installe) :
 
 ```sh
-npm install --save-dev https://github.com/PoongalOO/pegaselab-extension-sdk/releases/download/v0.9.0/pegase-extension-sdk-0.9.0.tgz
+npm install --save-dev https://github.com/PoongalOO/pegaselab-extension-sdk/releases/download/v0.10.0/pegase-extension-sdk-0.10.0.tgz
 ```
 
 L'interface d'une extension doit être livrée en fichiers statiques sans dépendance externe : regroupez votre code et
@@ -88,6 +88,11 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.10.0** (Pégase 1.55.0) : intégration web du parcours publié, `projets.integrer(id, web)` (confirmée par la
+  personne ; intégrable dans d'autres sites avec les plugins PégaseLab pour SPIP, WordPress et Moodle, une iframe ou
+  oEmbed, tant qu'il est publié ; refusée pour un parcours retiré), `Publication.integration_web` et
+  `Publication.integration` (codes à copier : `spip`, `wordpress`, `moodle`, `carte`, `iframe`) ;
+  `projets.integrations(id)` : parties lancées depuis d'autres sites, et ces sites.
 - **0.9.0** (Pégase 1.48.0) : IA de la personne connectée, `ia.disponible()` (réglée dans Mon compte, libellé du
   fournisseur) et `ia.completer({ consigne, texte, schema })` (réponse JSON, clé jamais transmise, 30 demandes par heure
   et par compte, délai de 5 minutes) ; permission `ia:completer` ; erreurs `ia_indisponible` et `ia_echec`.
