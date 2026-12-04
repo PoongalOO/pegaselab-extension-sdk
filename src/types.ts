@@ -105,6 +105,34 @@ export interface Publication {
   retire?: string;
   /** vignette du parcours : image déposée par l'extension (Pégase 1.33.0), null si aucune */
   vignette?: string | null;
+  /**
+   * Intégration web choisie par l'auteur (Pégase 1.55.0, projets.integrer) : le parcours peut être intégré dans
+   * d'autres sites tant qu'il est publié ; gardée d'une publication à la suivante
+   */
+  integration_web?: boolean;
+  /** codes à copier pour l'intégrer, présents quand integration_web est vraie (Pégase 1.55.0) */
+  integration?: CodesIntegration;
+}
+
+/** Codes à copier pour intégrer un parcours publié dans un autre site (Pégase 1.55.0) */
+export interface CodesIntegration {
+  /** modèle du plugin PégaseLab pour SPIP : <pegase|code=…> */
+  spip: string;
+  /** raccourci du plugin PégaseLab pour WordPress : [pegase code="…"] */
+  wordpress: string;
+  /** raccourci du filtre PégaseLab pour Moodle : [pegase code=…] */
+  moodle: string;
+  /** adresse de la carte du parcours, à coller dans un outil qui reconnaît les liens enrichis (oEmbed) */
+  carte: string;
+  /** iframe de la carte, pour tout autre site qui accepte le code HTML */
+  iframe: string;
+}
+
+/** Parties lancées depuis d'autres sites qui intègrent le parcours publié (Pégase 1.55.0) */
+export interface Integrations {
+  parties: number;
+  /** du plus joué au moins joué ; site null : parties dont le site n'est pas connu */
+  sites: { site: string | null; parties: number; dernierePartie: string }[];
 }
 
 export type Retrait = 'depublie' | 'desinstalle';
@@ -142,7 +170,7 @@ export type Methode =
   | 'stockage.lire' | 'stockage.lister' | 'stockage.ecrire' | 'stockage.supprimer'
   | 'fichiers.deposer' | 'fichiers.lire' | 'fichiers.adresse' | 'fichiers.lister' | 'fichiers.supprimer' | 'quota.lire'
   | 'projets.lister' | 'projets.lire' | 'projets.creer' | 'projets.modifier' | 'projets.supprimer' | 'projets.publier'
-  | 'projets.depublier' | 'projets.desinstaller'
+  | 'projets.depublier' | 'projets.desinstaller' | 'projets.integrer' | 'projets.integrations'
   | 'parcours.lire' | 'resultats.lister' | 'resultats.enregistrer'
   | 'evenements.lister' | 'evenements.acquitter' | 'evenements.publier'
   | 'ressources.lire'
