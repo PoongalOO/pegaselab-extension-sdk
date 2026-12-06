@@ -1,6 +1,6 @@
 import { Canal, canalNavigateur, ErreurPegase, Pont } from './pont.js';
 import type {
-  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, Evenement, Fichier, Integrations, PageDocuments, Profil, Projet, Publication,
+  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, Evenement, Fichier, FicheCatalogue, Integrations, ListesCatalogue, PageDocuments, Profil, Projet, Publication,
   Quota, Resultat, ValeurParametre,
 } from './types.js';
 
@@ -171,6 +171,20 @@ export class Pegase {
     integrer: (id: string, web: boolean): Promise<Publication> => this.pont.appeler('projets.integrer', { id, web }),
     /** Parties lancées depuis d'autres sites, et ces sites (Pégase 1.55.0) */
     integrations: (id: string): Promise<Integrations> => this.pont.appeler('projets.integrations', { id }),
+    /**
+     * Catalogue public (Pégase 1.58.0) : le parcours publié est proposé au catalogue du portail et de PégaseLab, avec sa
+     * fiche (obligatoire pour l'y mettre, mise à jour s'il y est déjà), ou en est retiré. Le Core demande confirmation ;
+     * refusé pour un parcours non publié ou retiré. L'y mettre active l'intégration web, qui ne peut plus être arrêtée
+     * tant qu'il y est ; dépublier ou désinstaller le retire du catalogue. La publication rendue porte au_catalogue et
+     * fiche_catalogue
+     */
+    cataloguer: (id: string, catalogue: boolean, fiche?: FicheCatalogue): Promise<Publication> =>
+      this.pont.appeler('projets.cataloguer', { id, catalogue, ...(fiche === undefined ? {} : { fiche }) }),
+  };
+
+  /** Catalogue public (Pégase 1.58.0) : valeurs permises dans la fiche (catégories, niveaux, classes, licences) */
+  readonly catalogue = {
+    listes: (): Promise<ListesCatalogue> => this.pont.appeler('catalogue.listes'),
   };
 
   readonly parcours = {

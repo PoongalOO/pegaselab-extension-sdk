@@ -167,6 +167,24 @@ test('0.10.0 : intégration web du parcours publié, parties lancées depuis d\'
   assert.equal((await integrations).parties, 3);
 });
 
+test('0.11.0 : catalogue public, fiche et listes', async () => {
+  const c = canal();
+  const pegase = new Pegase(c);
+  const fiche = { description: 'Une évasion', mot_cle: 'énigmes', auteur: '', categories: [3], niveaux: [2], classes: [], licence: 1, licence_personnelle: '', cgu: true, propriete_intellectuelle: true };
+  const catalogue = pegase.projets.cataloguer('P', true, fiche);
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['projets.cataloguer', { id: 'P', catalogue: true, fiche }]);
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { code: 'ext-a2b3c4d5', version: 2, publie: '', integration_web: true, au_catalogue: true, fiche_catalogue: fiche } });
+  const publication = await catalogue;
+  assert.equal(publication.au_catalogue, true);
+  assert.equal(publication.fiche_catalogue.description, 'Une évasion');
+  pegase.projets.cataloguer('P', false).catch(() => {});
+  assert.deepEqual(c.envoyes.at(-1).parametres, { id: 'P', catalogue: false }, 'retrait sans fiche');
+  const listes = pegase.catalogue.listes();
+  assert.equal(c.envoyes.at(-1).methode, 'catalogue.listes');
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { categories: [{ valeur: 1, libelle: 'Arts' }], niveaux: [], classes: [], licences: [] } });
+  assert.equal((await listes).categories[0].libelle, 'Arts');
+});
+
 test('0.4.0 : point d\'entrée scanné pendant la partie', () => {
   const c = canal();
   const pegase = new Pegase(c);

@@ -112,6 +112,49 @@ export interface Publication {
   integration_web?: boolean;
   /** codes à copier pour l'intégrer, présents quand integration_web est vraie (Pégase 1.55.0) */
   integration?: CodesIntegration;
+  /** parcours au catalogue public de Pégase (Pégase 1.58.0, projets.cataloguer) ; retiré par un retrait du parcours */
+  au_catalogue?: boolean;
+  /** fiche du catalogue enregistrée (Pégase 1.58.0), gardée après un retrait du catalogue pour être reprise */
+  fiche_catalogue?: FicheCatalogue;
+}
+
+/**
+ * Fiche d'un parcours au catalogue public (Pégase 1.58.0). Les valeurs des listes et des licences sont celles de
+ * catalogue.listes()
+ */
+export interface FicheCatalogue {
+  /** 5000 caractères au plus, obligatoire */
+  description: string;
+  /** mots-clés, 250 caractères au plus */
+  mot_cle: string;
+  /** nom de l'auteur affiché sur la fiche, 100 caractères au plus (vide : non affiché) */
+  auteur: string;
+  /** une catégorie au moins */
+  categories: number[];
+  /** un niveau au moins */
+  niveaux: number[];
+  classes: number[];
+  /** licence de diffusion, obligatoire */
+  licence: number;
+  /** texte de la licence personnelle (obligatoire pour la licence « personnelle »), 5000 caractères au plus */
+  licence_personnelle: string;
+  /** conditions générales d'utilisation acceptées : obligatoire */
+  cgu: boolean;
+  /** l'auteur détient les droits du contenu et des médias : obligatoire */
+  propriete_intellectuelle: boolean;
+}
+
+/** Valeurs permises dans la fiche du catalogue (Pégase 1.58.0) */
+export interface ListesCatalogue {
+  categories: ValeurCatalogue[];
+  niveaux: ValeurCatalogue[];
+  classes: ValeurCatalogue[];
+  licences: ValeurCatalogue[];
+}
+
+export interface ValeurCatalogue {
+  valeur: number;
+  libelle: string;
 }
 
 /** Codes à copier pour intégrer un parcours publié dans un autre site (Pégase 1.55.0) */
@@ -170,7 +213,8 @@ export type Methode =
   | 'stockage.lire' | 'stockage.lister' | 'stockage.ecrire' | 'stockage.supprimer'
   | 'fichiers.deposer' | 'fichiers.lire' | 'fichiers.adresse' | 'fichiers.lister' | 'fichiers.supprimer' | 'quota.lire'
   | 'projets.lister' | 'projets.lire' | 'projets.creer' | 'projets.modifier' | 'projets.supprimer' | 'projets.publier'
-  | 'projets.depublier' | 'projets.desinstaller' | 'projets.integrer' | 'projets.integrations'
+  | 'projets.depublier' | 'projets.desinstaller' | 'projets.integrer' | 'projets.integrations' | 'projets.cataloguer'
+  | 'catalogue.listes'
   | 'parcours.lire' | 'resultats.lister' | 'resultats.enregistrer'
   | 'evenements.lister' | 'evenements.acquitter' | 'evenements.publier'
   | 'ressources.lire'
