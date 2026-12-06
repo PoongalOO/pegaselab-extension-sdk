@@ -88,6 +88,11 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.11.0** (Pégase 1.58.0) : catalogue public, `projets.cataloguer(id, catalogue, fiche?)` (confirmé par la personne ;
+  le parcours publié est proposé au catalogue du portail et de PégaseLab avec sa fiche : description, mots-clés, auteur
+  affiché, catégories, niveaux, classes, licence, acceptation des CGU et des droits ; il active l'intégration web ;
+  refusé pour un parcours non publié ou retiré ; un retrait du parcours le retire du catalogue),
+  `Publication.au_catalogue` et `Publication.fiche_catalogue` ; `catalogue.listes()` : valeurs permises dans la fiche.
 - **0.10.0** (Pégase 1.55.0) : intégration web du parcours publié, `projets.integrer(id, web)` (confirmée par la
   personne ; intégrable dans d'autres sites avec les plugins PégaseLab pour SPIP, WordPress et Moodle, une iframe ou
   oEmbed, tant qu'il est publié ; refusée pour un parcours retiré), `Publication.integration_web` et
