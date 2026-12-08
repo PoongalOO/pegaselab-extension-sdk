@@ -1,6 +1,6 @@
 import { Canal, canalNavigateur, ErreurPegase, Pont } from './pont.js';
 import type {
-  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, Evenement, Fichier, FicheCatalogue, Integrations, ListesCatalogue, PageDocuments, Profil, Projet, Publication,
+  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, EtatJoueur, Evenement, Fichier, FicheCatalogue, Integrations, ListesCatalogue, PageDocuments, Profil, Projet, Publication,
   Quota, Resultat, ValeurParametre,
 } from './types.js';
 
@@ -202,6 +202,24 @@ export class Pegase {
     /** Résultat de la session de jeu (mode joueur) : créé puis mis à jour ; pseudo facultatif, 40 caractères */
     enregistrer: (resultat: { score: number; termine?: boolean; pseudo?: string; details?: Record<string, unknown> }): Promise<{ enregistre: boolean }> =>
       this.pont.appeler('resultats.enregistrer', resultat),
+  };
+
+  readonly joueur = {
+    /**
+     * État du joueur gardé sur l'appareil par l'hôte (mode joueur, Pégase 1.60.0) : un document JSON de 64 Kio au plus
+     * par parcours et par profil (pseudo, 40 caractères, comparé sans différence de casse ; vide par défaut), en ligne
+     * comme hors ligne, jamais envoyé au portail ; 50 profils par parcours sur un appareil. Erreurs :
+     * stockage_indisponible (navigateur qui refuse : continuer sans mémoire), trop_volumineux, quota_depasse,
+     * permission_refusee (pages des auteurs). Le document peut avoir été écrit par une version précédente du parcours.
+     */
+    etat: {
+      lire: <T = unknown>(profil?: string): Promise<EtatJoueur<T>> =>
+        this.pont.appeler('joueur.etat.lire', profil === undefined ? {} : { profil }),
+      ecrire: (valeur: unknown, profil?: string): Promise<{ modifie: string }> =>
+        this.pont.appeler('joueur.etat.ecrire', profil === undefined ? { valeur } : { valeur, profil }),
+      effacer: (profil?: string): Promise<{ efface: boolean }> =>
+        this.pont.appeler('joueur.etat.effacer', profil === undefined ? {} : { profil }),
+    },
   };
 
   readonly evenements = {

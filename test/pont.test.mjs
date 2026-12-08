@@ -185,6 +185,23 @@ test('0.11.0 : catalogue public, fiche et listes', async () => {
   assert.equal((await listes).categories[0].libelle, 'Arts');
 });
 
+test('0.12.0 : état du joueur gardé sur l\'appareil, par profil', async () => {
+  const c = canal();
+  const pegase = new Pegase(c);
+  const lecture = pegase.joueur.etat.lire();
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['joueur.etat.lire', {}]);
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { valeur: null, modifie: null } });
+  assert.equal((await lecture).valeur, null);
+  const ecriture = pegase.joueur.etat.ecrire({ boites: { c1: 2 } }, 'Lina');
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['joueur.etat.ecrire', { valeur: { boites: { c1: 2 } }, profil: 'Lina' }]);
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { modifie: '2026-12-08T10:00:00.000Z' } });
+  assert.equal((await ecriture).modifie, '2026-12-08T10:00:00.000Z');
+  const effacement = pegase.joueur.etat.effacer('Lina');
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['joueur.etat.effacer', { profil: 'Lina' }]);
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: false, erreur: { code: 'stockage_indisponible', message: 'Stockage indisponible' } });
+  await assert.rejects(effacement, (e) => e instanceof ErreurPegase && e.code === 'stockage_indisponible');
+});
+
 test('0.4.0 : point d\'entrée scanné pendant la partie', () => {
   const c = canal();
   const pegase = new Pegase(c);
