@@ -52,7 +52,7 @@ p.ajusterHauteur();                           // hauteur de l'iframe suivie auto
 ```
 
 Autres fonctions : `permissions.possede()`, `fichiers.deposer(blob)`, `fichiers.lire(id)` et `fichiers.adresse(id)`
-(image prête à afficher), `fichiers.declarerPolice(id, famille)`, `projets.*` (dont `publier`), `parcours.lire()` et `resultats.enregistrer()` (joueur),
+(image prête à afficher), `fichiers.declarerPolice(id, famille)`, `projets.*` (dont `publier`), `parcours.lire()`, `resultats.enregistrer()` et `joueur.etat.*` (joueur),
 `evenements.lister()` et `evenements.acquitter()`, `ressources.lire(url)`, `ia.disponible()` et `ia.completer(demande)`
 (IA réglée dans Mon compte, permission `ia:completer`), `naviguer(page, parametre)`,
 `message(niveau, texte)`, `titre(texte)`, `ouvrirLien(adresse)`, `surDesactivation(rappel)`. Chaque appel est vérifié par le Core : permission
@@ -88,6 +88,10 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.12.0** (Pégase 1.60.0) : état du joueur gardé sur l'appareil, `joueur.etat.lire(profil?)`,
+  `joueur.etat.ecrire(valeur, profil?)` et `joueur.etat.effacer(profil?)` (mode joueur ; un document JSON de 64 Kio par
+  parcours et par profil, en ligne comme hors ligne, jamais envoyé au portail), type `EtatJoueur`, erreur
+  `stockage_indisponible`.
 - **0.11.0** (Pégase 1.58.0) : catalogue public, `projets.cataloguer(id, catalogue, fiche?)` (confirmé par la personne ;
   le parcours publié est proposé au catalogue du portail et de PégaseLab avec sa fiche : description, mots-clés, auteur
   affiché, catégories, niveaux, classes, licence, acceptation des CGU et des droits ; il active l'intégration web ;

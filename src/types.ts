@@ -9,7 +9,7 @@ export type CodeErreur =
   | 'non_connecte' | 'jeton_expire' | 'permission_refusee' | 'droit_utilisateur_refuse' | 'extension_inactive'
   | 'introuvable' | 'conflit' | 'quota_depasse' | 'trop_volumineux' | 'invalide' | 'debit_depasse'
   | 'annule_par_utilisateur' | 'runtime_indisponible' | 'erreur_interne' | 'erreur_reseau'
-  | 'ia_indisponible' | 'ia_echec';
+  | 'ia_indisponible' | 'ia_echec' | 'stockage_indisponible';
 
 export type Niveau = 'connecte' | 'valide' | 'administration';
 
@@ -218,7 +218,8 @@ export type Methode =
   | 'parcours.lire' | 'resultats.lister' | 'resultats.enregistrer'
   | 'evenements.lister' | 'evenements.acquitter' | 'evenements.publier'
   | 'ressources.lire'
-  | 'ia.disponible' | 'ia.completer';
+  | 'ia.disponible' | 'ia.completer'
+  | 'joueur.etat.lire' | 'joueur.etat.ecrire' | 'joueur.etat.effacer';
 
 export type NomSignal = 'pret' | 'hauteur' | 'naviguer' | 'connexion' | 'message' | 'titre' | 'lien';
 
@@ -226,6 +227,13 @@ export interface MessagePont {
   pont: typeof PONT;
   type: 'requete' | 'reponse' | 'signal' | 'notification';
   [cle: string]: unknown;
+}
+
+/** État du joueur gardé sur l'appareil (Pégase 1.60.0) : valeur null et modifie null s'il n'y a rien */
+export interface EtatJoueur<T = unknown> {
+  valeur: T | null;
+  /** date de la dernière écriture (ISO 8601) */
+  modifie: string | null;
 }
 
 /** IA réglée par la personne connectée dans Mon compte (Pégase 1.48.0) */
