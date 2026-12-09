@@ -202,6 +202,21 @@ test('0.12.0 : état du joueur gardé sur l\'appareil, par profil', async () => 
   await assert.rejects(effacement, (e) => e instanceof ErreurPegase && e.code === 'stockage_indisponible');
 });
 
+test('0.13.0 : barre d\'actions du joueur', async () => {
+  const c = canal();
+  const pegase = new Pegase(c);
+  const barre = { actions: [{ id: 'accueil' }, { id: 'etapes', libelle: 'Épreuves', badge: '3/6' }], statut: '12:34' };
+  const definition = pegase.joueur.barre.definir(barre);
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['joueur.barre.definir', barre]);
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { affichee: true } });
+  assert.equal((await definition).affichee, true);
+  const recues = [];
+  pegase.joueur.barre.surAction((id) => recues.push(id));
+  c.livrer({ pont: PONT, type: 'notification', nom: 'action', donnees: { id: 'plan' } });
+  c.livrer({ pont: PONT, type: 'notification', nom: 'action', donnees: {} });
+  assert.deepEqual(recues, ['plan']);
+});
+
 test('0.4.0 : point d\'entrée scanné pendant la partie', () => {
   const c = canal();
   const pegase = new Pegase(c);
