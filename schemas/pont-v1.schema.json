@@ -41,7 +41,8 @@
             "evenements.lister", "evenements.acquitter", "evenements.publier",
             "ressources.lire",
             "ia.disponible", "ia.completer",
-            "joueur.etat.lire", "joueur.etat.ecrire", "joueur.etat.effacer"
+            "joueur.etat.lire", "joueur.etat.ecrire", "joueur.etat.effacer",
+            "joueur.barre.definir"
           ]
         },
         "parametres": { "type": "object" },
@@ -106,7 +107,7 @@
       "properties": {
         "pont": { "const": "pegase-pont/1" },
         "type": { "const": "notification" },
-        "nom": { "enum": ["contexte", "parametres", "desactivee", "progression", "parametre"] },
+        "nom": { "enum": ["contexte", "parametres", "desactivee", "progression", "parametre", "action"] },
         "donnees": { "type": "object" }
       }
     }

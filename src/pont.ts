@@ -105,9 +105,10 @@ export class Pont {
 
   /**
    * Notifications du Core : « parametres » (réglages modifiés), « desactivee » (extension désactivée), « parametre »
-   * (joueur du lecteur : point d'entrée lu dans un QR code pendant la partie)
+   * (joueur du lecteur : point d'entrée lu dans un QR code pendant la partie), « action » (joueur : action de la barre
+   * touchée, Pégase 1.61.0)
    */
-  surNotification(nom: 'parametres' | 'desactivee' | 'parametre', rappel: (donnees: Record<string, unknown>) => void): void {
+  surNotification(nom: 'parametres' | 'desactivee' | 'parametre' | 'action', rappel: (donnees: Record<string, unknown>) => void): void {
     this.abonnes.set(nom, [...(this.abonnes.get(nom) ?? []), rappel]);
   }
 

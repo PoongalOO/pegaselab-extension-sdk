@@ -1,6 +1,6 @@
 import { Canal, canalNavigateur, ErreurPegase, Pont } from './pont.js';
 import type {
-  Acces, AdresseFichier, Contexte, DemandeIA, DisponibiliteIA, Document, EtatJoueur, Evenement, Fichier, FicheCatalogue, Integrations, ListesCatalogue, PageDocuments, Profil, Projet, Publication,
+  Acces, AdresseFichier, BarreJoueur, Contexte, DemandeIA, DisponibiliteIA, Document, EtatJoueur, Evenement, Fichier, FicheCatalogue, Integrations, ListesCatalogue, PageDocuments, Profil, Projet, Publication,
   Quota, Resultat, ValeurParametre,
 } from './types.js';
 
@@ -190,7 +190,7 @@ export class Pegase {
   readonly parcours = {
     lire: <T = unknown>(): Promise<{ code: string; titre: string; version: number; contenu: T; acces?: Acces[] }> => this.pont.appeler('parcours.lire'),
     /**
-     * Point d'entrée choisi pendant la partie : QR code d'une œuvre scanné par le lecteur (bouton « Scanner un code »),
+     * Point d'entrée choisi pendant la partie : QR code d'une œuvre scanné par le lecteur (bouton « Scanner »),
      * paramètre de /extensions/joueur/{code}/{parametre} ; null pour l'accueil du parcours
      */
     surPointDEntree: (rappel: (parametre: string | null) => void): void =>
@@ -219,6 +219,22 @@ export class Pegase {
         this.pont.appeler('joueur.etat.ecrire', profil === undefined ? { valeur } : { valeur, profil }),
       effacer: (profil?: string): Promise<{ efface: boolean }> =>
         this.pont.appeler('joueur.etat.effacer', profil === undefined ? {} : { profil }),
+    },
+    /**
+     * Barre d'actions affichée par l'hôte au-dessus de la barre du titre (mode joueur, Pégase 1.61.0), quand
+     * contexte.barre est vrai : Accueil, Étapes, Plan ou actions propres (5 au plus), statut (chronomètre, score).
+     * Chaque appel remplace la barre ; une liste vide la retire. L'aide reste dans la page du parcours. Le bouton
+     * « Scanner » est ajouté par le lecteur pour un parcours qui a des points d'entrée. Erreurs : invalide,
+     * permission_refusee (pages des auteurs, ou hôte antérieur à Pégase 1.61.0 dans le lecteur).
+     */
+    barre: {
+      definir: (barre: BarreJoueur): Promise<{ affichee: boolean }> =>
+        this.pont.appeler('joueur.barre.definir', { ...barre }),
+      /** action de la barre touchée par le joueur : ouvrir sa fenêtre (accueil, étapes, plan…) */
+      surAction: (rappel: (id: string) => void): void =>
+        this.pont.surNotification('action', (donnees) => {
+          if (typeof donnees.id === 'string') rappel(donnees.id);
+        }),
     },
   };
 

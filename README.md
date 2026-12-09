@@ -88,6 +88,9 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.13.0** (Pégase 1.61.0) : barre d'actions du joueur, `joueur.barre.definir({ actions, statut })` (Accueil, Étapes,
+  Plan ou actions propres, 5 au plus, avec les icônes du Core ; statut dans la barre du titre) et
+  `joueur.barre.surAction(id => …)`, `contexte.barre`, types `BarreJoueur`, `ActionBarre` et `IconeBarre`.
 - **0.12.0** (Pégase 1.60.0) : état du joueur gardé sur l'appareil, `joueur.etat.lire(profil?)`,
   `joueur.etat.ecrire(valeur, profil?)` et `joueur.etat.effacer(profil?)` (mode joueur ; un document JSON de 64 Kio par
   parcours et par profil, en ligne comme hors ligne, jamais envoyé au portail), type `EtatJoueur`, erreur

@@ -26,6 +26,8 @@ export interface Contexte {
   langue: 'fr';
   /** joueur ouvert par le lecteur (web ou PégaseLab) à partir du paquet gardé sur l'appareil, avec ou sans réseau */
   horsLigne?: boolean;
+  /** l'hôte du joueur affiche la barre d'actions (joueur.barre.definir, Pégase 1.61.0) ; absent sinon */
+  barre?: boolean;
 }
 
 export interface Profil {
@@ -219,7 +221,8 @@ export type Methode =
   | 'evenements.lister' | 'evenements.acquitter' | 'evenements.publier'
   | 'ressources.lire'
   | 'ia.disponible' | 'ia.completer'
-  | 'joueur.etat.lire' | 'joueur.etat.ecrire' | 'joueur.etat.effacer';
+  | 'joueur.etat.lire' | 'joueur.etat.ecrire' | 'joueur.etat.effacer'
+  | 'joueur.barre.definir';
 
 export type NomSignal = 'pret' | 'hauteur' | 'naviguer' | 'connexion' | 'message' | 'titre' | 'lien';
 
@@ -227,6 +230,31 @@ export interface MessagePont {
   pont: typeof PONT;
   type: 'requete' | 'reponse' | 'signal' | 'notification';
   [cle: string]: unknown;
+}
+
+/** Icônes du Core pour les actions de la barre du joueur (Pégase 1.61.0) */
+export type IconeBarre = 'accueil' | 'etapes' | 'plan' | 'sac' | 'son' | 'muet' | 'info' | 'etoile' | 'livre' | 'boites';
+
+/**
+ * Action de la barre du joueur (Pégase 1.61.0). Actions standards « accueil », « etapes » et « plan » : libellé et icône
+ * fournis et traduits par l'hôte, libelle les remplace. Autres actions : libelle obligatoire (24 caractères), icône
+ * « info » par défaut. Identifiant « scanner » réservé à l'hôte.
+ */
+export interface ActionBarre {
+  /** 1 à 32 caractères : a-z, 0-9, - */
+  id: 'accueil' | 'etapes' | 'plan' | (string & {});
+  libelle?: string;
+  icone?: IconeBarre;
+  /** 8 caractères, par exemple « 3/6 » */
+  badge?: string | null;
+  /** action dont la fenêtre est ouverte */
+  courante?: boolean;
+}
+
+/** Barre d'actions du joueur : 5 actions au plus, statut de 16 caractères dans la barre du titre (chronomètre, score) */
+export interface BarreJoueur {
+  actions?: ActionBarre[];
+  statut?: string | null;
 }
 
 /** État du joueur gardé sur l'appareil (Pégase 1.60.0) : valeur null et modifie null s'il n'y a rien */
