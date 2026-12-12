@@ -88,6 +88,9 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.14.0** (Pégase 1.64.0) : sons allégés au dépôt, `fichiers.deposer(fichier, { alleger: true })` : la page hôte
+  propose de convertir le son en AAC (.m4a) ou en Opus (.webm) dans le navigateur, avec la fenêtre commune du portail
+  (poids estimé, écoute, choix du son allégé ou de l'original) ; abandon : erreur `annule_par_utilisateur`.
 - **0.13.0** (Pégase 1.61.0) : barre d'actions du joueur, `joueur.barre.definir({ actions, statut })` (Accueil, Étapes,
   Plan ou actions propres, 5 au plus, avec les icônes du Core ; statut dans la barre du titre) et
   `joueur.barre.surAction(id => …)`, `contexte.barre`, types `BarreJoueur`, `ActionBarre` et `IconeBarre`.

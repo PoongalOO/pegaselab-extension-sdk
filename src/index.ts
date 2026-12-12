@@ -80,10 +80,14 @@ export class Pegase {
   readonly fichiers = {
     /**
      * Image (fichiers:deposer) ou son, vidéo ou police (fichiers:medias, 15 Mo au plus ; WAV et polices : Pégase
-     * 1.30.0), reconnus d'après leur contenu ; progression : suivi de l'envoi (Pégase 1.9.0 et suivants)
+     * 1.30.0), reconnus d'après leur contenu ; progression : suivi de l'envoi (Pégase 1.9.0 et suivants) ;
+     * alleger (Pégase 1.64.0) : un son passe d'abord par la fenêtre de conversion du portail (AAC ou Opus, dans le
+     * navigateur), où l'utilisateur choisit le son allégé ou l'original ; abandon : erreur annule_par_utilisateur.
+     * Ignoré avant Pégase 1.64.0. Délai porté à 30 minutes, le temps de convertir et d'écouter.
      */
-    deposer: (fichier: Blob, options: { progression?: (envoye: number, total: number) => void } = {}): Promise<Fichier> =>
-      this.pont.appeler('fichiers.deposer', {}, fichier, { delai: 120_000, progression: options.progression }),
+    deposer: (fichier: Blob, options: { progression?: (envoye: number, total: number) => void; alleger?: boolean } = {}): Promise<Fichier> =>
+      this.pont.appeler('fichiers.deposer', options.alleger ? { alleger: true } : {}, fichier,
+        { delai: options.alleger ? 1_800_000 : 120_000, progression: options.progression }),
     lire: (id: string): Promise<Blob> => this.pont.appeler('fichiers.lire', { id }),
     /**
      * Police déposée (Pégase 1.30.0) déclarée dans la page sous le nom de famille donné, en ligne comme hors ligne :

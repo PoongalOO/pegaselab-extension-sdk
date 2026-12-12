@@ -217,6 +217,16 @@ test('0.13.0 : barre d\'actions du joueur', async () => {
   assert.deepEqual(recues, ['plan']);
 });
 
+test('0.14.0 : son allégé au dépôt', () => {
+  const c = canal();
+  const pegase = new Pegase(c);
+  const son = new Blob(['x'], { type: 'audio/wav' });
+  pegase.fichiers.deposer(son, { alleger: true }).catch(() => {});
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres, c.envoyes.at(-1).fichier], ['fichiers.deposer', { alleger: true }, son]);
+  pegase.fichiers.deposer(son).catch(() => {});
+  assert.deepEqual(c.envoyes.at(-1).parametres, {});
+});
+
 test('0.4.0 : point d\'entrée scanné pendant la partie', () => {
   const c = canal();
   const pegase = new Pegase(c);
