@@ -99,6 +99,11 @@ export interface Publication {
   /** page des QR codes du parcours (depuis Pégase 1.9.0) */
   codes_qr?: string;
   /**
+   * image SVG publique du QR code « Télécharger dans PégaseLab » (depuis Pégase 1.65.0), à montrer dans la page de
+   * publication ; suivie de « ?telecharger=1 », proposée au téléchargement
+   */
+  qr_telechargement?: string;
+  /**
    * Parcours retiré par son auteur jusqu'à sa prochaine publication (depuis Pégase 1.16.0) : « depublie », plus
    * téléchargeable ni jouable en ligne ; « desinstalle », en plus effacé des appareils qui l'ont gardé
    */

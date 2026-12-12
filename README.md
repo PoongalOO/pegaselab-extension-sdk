@@ -88,6 +88,8 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.15.0** (Pégase 1.65.0) : `qr_telechargement` dans `Publication`, image SVG du QR code « Télécharger dans
+  PégaseLab » du parcours publié, à montrer dans la page de publication à côté d'un lien vers `codes_qr`.
 - **0.14.0** (Pégase 1.64.0) : sons allégés au dépôt, `fichiers.deposer(fichier, { alleger: true })` : la page hôte
   propose de convertir le son en AAC (.m4a) ou en Opus (.webm) dans le navigateur, avec la fenêtre commune du portail
   (poids estimé, écoute, choix du son allégé ou de l'original) ; abandon : erreur `annule_par_utilisateur`.
