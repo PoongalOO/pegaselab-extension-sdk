@@ -88,6 +88,9 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.17.0** (Pégase 1.70.0) : `tags_nfc` dans `Publication`, page d'écriture des tags NFC du parcours (adresses de ses
+  QR codes à écrire sur des tags NFC ou à copier), à ouvrir par un bouton « Écrire les tags NFC » sous « Imprimer ses QR
+  codes ».
 - **0.16.0** (Pégase 1.69.0, PégaseLab 2.27.0) : `lectureAutomatique` dans `Contexte`, vrai quand PégaseLab ouvre le
   parcours par une carte NFC : le joueur commence seul et avance sans geste de l'utilisateur.
 - **0.15.0** (Pégase 1.65.0) : `qr_telechargement` dans `Publication`, image SVG du QR code « Télécharger dans

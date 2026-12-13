@@ -110,6 +110,11 @@ export interface Publication {
    */
   qr_telechargement?: string;
   /**
+   * page d'écriture des tags NFC du parcours (depuis Pégase 1.70.0), réservée à son auteur : à ouvrir par un bouton
+   * « Écrire les tags NFC » sous « Imprimer ses QR codes » (pegase.ouvrirLien, sans confirmation)
+   */
+  tags_nfc?: string;
+  /**
    * Parcours retiré par son auteur jusqu'à sa prochaine publication (depuis Pégase 1.16.0) : « depublie », plus
    * téléchargeable ni jouable en ligne ; « desinstalle », en plus effacé des appareils qui l'ont gardé
    */
