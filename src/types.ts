@@ -28,6 +28,12 @@ export interface Contexte {
   horsLigne?: boolean;
   /** l'hôte du joueur affiche la barre d'actions (joueur.barre.definir, Pégase 1.61.0) ; absent sinon */
   barre?: boolean;
+  /**
+   * lecture automatique demandée par l'hôte : parcours lancé par une carte NFC dans PégaseLab (Pégase 1.69.0, PégaseLab
+   * 2.27.0). Le joueur commence seul et avance sans geste de l'utilisateur (Boîte à histoires : pages enchaînées) ;
+   * absent sinon
+   */
+  lectureAutomatique?: boolean;
 }
 
 export interface Profil {
