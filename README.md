@@ -88,6 +88,8 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.16.0** (Pégase 1.69.0, PégaseLab 2.27.0) : `lectureAutomatique` dans `Contexte`, vrai quand PégaseLab ouvre le
+  parcours par une carte NFC : le joueur commence seul et avance sans geste de l'utilisateur.
 - **0.15.0** (Pégase 1.65.0) : `qr_telechargement` dans `Publication`, image SVG du QR code « Télécharger dans
   PégaseLab » du parcours publié, à montrer dans la page de publication à côté d'un lien vers `codes_qr`.
 - **0.14.0** (Pégase 1.64.0) : sons allégés au dépôt, `fichiers.deposer(fichier, { alleger: true })` : la page hôte
