@@ -196,6 +196,19 @@ export interface Integrations {
   sites: { site: string | null; parties: number; dernierePartie: string }[];
 }
 
+/**
+ * Téléchargements, lancements et parties intégrées du parcours publié (Pégase 1.71.0), au total et par mois.
+ * Téléchargement : parcours ajouté dans PégaseLab ; lancement : ouverture dans le lecteur web, PégaseLab ou la page du
+ * joueur ; intégration : partie lancée depuis un autre site. Comptés pour tout parcours publié, au catalogue ou non.
+ */
+export interface StatistiquesParcours {
+  telechargements: number;
+  lancements: number;
+  integrations: number;
+  /** du premier mois compté au mois en cours, mois vides compris (mois au format AAAA-MM) ; vide si rien n'est compté */
+  mois: { mois: string; telechargements: number; lancements: number; integrations: number }[];
+}
+
 export type Retrait = 'depublie' | 'desinstalle';
 
 export interface Projet<T = unknown> {
@@ -231,7 +244,8 @@ export type Methode =
   | 'stockage.lire' | 'stockage.lister' | 'stockage.ecrire' | 'stockage.supprimer'
   | 'fichiers.deposer' | 'fichiers.lire' | 'fichiers.adresse' | 'fichiers.lister' | 'fichiers.supprimer' | 'quota.lire'
   | 'projets.lister' | 'projets.lire' | 'projets.creer' | 'projets.modifier' | 'projets.supprimer' | 'projets.publier'
-  | 'projets.depublier' | 'projets.desinstaller' | 'projets.integrer' | 'projets.integrations' | 'projets.cataloguer'
+  | 'projets.depublier' | 'projets.desinstaller' | 'projets.integrer' | 'projets.integrations' | 'projets.statistiques'
+  | 'projets.cataloguer'
   | 'catalogue.listes'
   | 'parcours.lire' | 'resultats.lister' | 'resultats.enregistrer'
   | 'evenements.lister' | 'evenements.acquitter' | 'evenements.publier'

@@ -88,6 +88,9 @@ Pour faire installer votre extension sur PégaseLab ou un autre portail Pégase 
 
 ## Versions
 
+- **0.18.0** (Pégase 1.71.0) : `projets.statistiques(id)`, type `StatistiquesParcours` : téléchargements dans PégaseLab,
+  lancements et parties lancées depuis d'autres sites du parcours publié, au total et par mois (du premier mois compté au
+  mois en cours). Comptés pour tout parcours publié, au catalogue ou non ; permission `parcours:publier`.
 - **0.17.0** (Pégase 1.70.0) : `tags_nfc` dans `Publication`, page d'écriture des tags NFC du parcours (adresses de ses
   QR codes à écrire sur des tags NFC ou à copier), à ouvrir par un bouton « Écrire les tags NFC » sous « Imprimer ses QR
   codes ».
