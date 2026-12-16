@@ -1,7 +1,7 @@
 import { Canal, canalNavigateur, ErreurPegase, Pont } from './pont.js';
 import type {
   Acces, AdresseFichier, BarreJoueur, Contexte, DemandeIA, DisponibiliteIA, Document, EtatJoueur, Evenement, Fichier, FicheCatalogue, Integrations, ListesCatalogue, PageDocuments, Profil, Projet, Publication,
-  Quota, Resultat, ValeurParametre,
+  Quota, Resultat, StatistiquesParcours, ValeurParametre,
 } from './types.js';
 
 export * from './types.js';
@@ -175,6 +175,11 @@ export class Pegase {
     integrer: (id: string, web: boolean): Promise<Publication> => this.pont.appeler('projets.integrer', { id, web }),
     /** Parties lancées depuis d'autres sites, et ces sites (Pégase 1.55.0) */
     integrations: (id: string): Promise<Integrations> => this.pont.appeler('projets.integrations', { id }),
+    /**
+     * Téléchargements, lancements et parties intégrées du parcours publié, au total et par mois (Pégase 1.71.0) ; tout à
+     * zéro pour un projet jamais publié. Permission parcours:publier
+     */
+    statistiques: (id: string): Promise<StatistiquesParcours> => this.pont.appeler('projets.statistiques', { id }),
     /**
      * Catalogue public (Pégase 1.58.0) : le parcours publié est proposé au catalogue du portail et de PégaseLab, avec sa
      * fiche (obligatoire pour l'y mettre, mise à jour s'il y est déjà), ou en est retiré. Le Core demande confirmation ;

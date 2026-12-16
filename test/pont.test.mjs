@@ -167,6 +167,17 @@ test('0.10.0 : intégration web du parcours publié, parties lancées depuis d\'
   assert.equal((await integrations).parties, 3);
 });
 
+test('0.18.0 : téléchargements, lancements et parties intégrées par mois', async () => {
+  const c = canal();
+  const pegase = new Pegase(c);
+  const statistiques = pegase.projets.statistiques('P');
+  assert.deepEqual([c.envoyes.at(-1).methode, c.envoyes.at(-1).parametres], ['projets.statistiques', { id: 'P' }]);
+  const mois = [{ mois: '2026-11', telechargements: 2, lancements: 5, integrations: 0 }, { mois: '2026-12', telechargements: 1, lancements: 3, integrations: 4 }];
+  c.livrer({ pont: PONT, type: 'reponse', id: c.envoyes.at(-1).id, ok: true, resultat: { telechargements: 3, lancements: 8, integrations: 4, mois } });
+  const lu = await statistiques;
+  assert.deepEqual([lu.telechargements, lu.lancements, lu.integrations, lu.mois], [3, 8, 4, mois]);
+});
+
 test('0.11.0 : catalogue public, fiche et listes', async () => {
   const c = canal();
   const pegase = new Pegase(c);
